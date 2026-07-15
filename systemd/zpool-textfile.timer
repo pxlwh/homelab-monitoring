@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodically refresh ZFS pool metrics for node_exporter
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

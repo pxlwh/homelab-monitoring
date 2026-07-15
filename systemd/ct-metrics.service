@@ -1,0 +1,6 @@
+[Unit]
+Description=Write Proxmox LXC/snapshot metrics for node_exporter textfile collector
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/ct-metrics.sh

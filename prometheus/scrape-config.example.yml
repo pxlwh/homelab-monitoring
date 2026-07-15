@@ -1,0 +1,23 @@
+# Example Prometheus scrape config for a homelab node running node_exporter
+# with the textfile collector enabled. The custom collectors in this repo write
+# .prom files into node_exporter's textfile directory; node_exporter exposes
+# them alongside its built-in metrics, and Prometheus scrapes the lot here.
+#
+# node_exporter must be started with the textfile directory flag, e.g.:
+#   node_exporter --collector.textfile.directory=/var/lib/prometheus/node-exporter
+#
+# Then reference the target below (adjust host/port to your node).
+
+scrape_configs:
+  - job_name: node
+    scrape_interval: 15s
+    static_configs:
+      - targets:
+          - "pve:9100"        # your Proxmox/ZFS host running node_exporter
+        labels:
+          instance: pve       # the `instance` label the Grafana dashboard filters on
+
+# Optional companion exporters the bundled hardware dashboard also uses for
+# thermals and disk health (standard community exporters, not part of this repo):
+#   - ipmi_exporter       (IPMI power draw, temperatures, fan RPM)
+#   - smartctl_exporter   (per-disk SMART health, wear, reallocated sectors)

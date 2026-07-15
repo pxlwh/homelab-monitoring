@@ -1,0 +1,8 @@
+# generated textfile-collector output (never commit live metrics)
+*.prom
+*.prom.tmp
+
+# editor / OS cruft
+*.swp
+*~
+.DS_Store

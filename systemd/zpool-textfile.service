@@ -1,0 +1,8 @@
+[Unit]
+Description=Write ZFS pool metrics to node_exporter textfile collector
+After=zfs.target
+Wants=zfs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/zpool-textfile.sh
